@@ -11,7 +11,7 @@ public/            the site, deployed as-is (single page, no build step)
   index.html       the whole site: styles, markup and app logic inline
   brand/           logo SVGs and PNGs (plectrum mark, lockup, favicons)
 backend/           studioAdmin.ts — the booking API and admin console
-.github/workflows/ deploy.yml — publishes public/ to Cloudflare Pages on every push to main
+docs/              deploy-workflow.yml — the GitHub Actions recipe for auto-deploy
 ```
 
 ## How it works
@@ -38,7 +38,9 @@ Admin console: https://superagent-e61bf5c4.base44.app/functions/studioAdmin?page
 
 ## Deploying
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `wrangler pages deploy public --project-name=standard-studios`. The repo needs two secrets:
+Automatic deploy on push needs one file that this account cannot commit (GitHub blocks workflow files from OAuth tokens without the `workflow` scope). The ready-made workflow is saved at `docs/deploy-workflow.yml` — copy it to `.github/workflows/deploy.yml` using GitHub's web editor ("Add file → Create new file", type that path, paste, commit). After that, every push to `main` publishes the site.
+
+The workflow needs two repository secrets:
 
 - `CLOUDFLARE_API_TOKEN` — a token with Cloudflare Pages edit rights
 - `CLOUDFLARE_ACCOUNT_ID`
