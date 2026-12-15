@@ -1,0 +1,18 @@
+# Standard Studios — static hosting rules.
+# The site is public; source, data and docs are not.
+Options -Indexes
+
+RedirectMatch 404 ^/(data|docs|node_modules|\.git)(/|$)
+
+<FilesMatch "^(server\.js|package\.json|package-lock\.json|\.env\.example|\.gitignore|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Friendly error page falls back to the site
+ErrorDocument 404 /index.html
