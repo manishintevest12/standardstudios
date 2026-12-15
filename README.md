@@ -2,59 +2,54 @@
 
 Website for **Standard Studios** — podcast, newsroom, ad-stage and rehearsal studios in Mumbai, plus the music academy. Domain: `standardstudios.in`.
 
-Live: https://standard-studios.pages.dev (and `standardstudios.in` once its DNS record is in place).
+A single-page site with a Node.js backend: slot booking, a booking database and an admin console.
 
 ## What's here
 
 ```
-public/            the site, deployed as-is (single page, no build step)
+server.js          the Node app: serves the site, /api booking endpoints, /admin console (no dependencies)
+package.json       start script, no dependencies
+public/            the site, deployed as-is
   index.html       the whole site: styles, markup and app logic inline
   brand/           logo SVGs and PNGs (plectrum mark, lockup, favicons)
-backend/           studioAdmin.ts — the booking API and admin console
-docs/              deploy-workflow.yml — the GitHub Actions recipe for auto-deploy
+data/              bookings.json and settings.json live here at runtime (not in git)
+docs/hostinger.md  how to deploy on Hostinger
 ```
 
-## How it works
+## Running it
 
-The page is a single self-contained HTML file. Bookings are not stored in the browser: every slot check and every booking posts to the backend function `studioAdmin` on Base44, which stores records in the `StudioBooking` table and refuses a slot that is already taken. That is why a slot booked on one phone disappears for everyone else.
+```
+npm start                  # http://localhost:3000
+ADMIN_PASSCODE=secret npm start
+```
 
-- Slot booking: room, date, start time and duration → customer details → confirmation with a 4-digit PIN.
-- Payment is optional. The default is pay at the studio; the confirmation shows the amount due.
-- Studio rental for ad shoots, reels, short ads and full-length films uses the dry-hire or full-production rate.
+Environment: `PORT` (default 3000), `ADMIN_PASSCODE` (default `standard2026` — change it), `DATA_DIR` (default `./data`).
 
-## Editing
+## How booking works
 
-**Site content** — edit `public/index.html` and push to `main`. The workflow deploys it in about a minute.
+The page posts to `/api` on the same host:
 
-**Videos** — the hero film and the four studio films are YouTube videos. They can be changed without touching code, from the admin console (see below).
+| action | what it does |
+| --- | --- |
+| `availability` | busy intervals for a room and date |
+| `hold` / `book` | creates the booking, refuses a slot already taken, returns a 4-digit PIN |
+| `confirm` | marks a held booking confirmed |
+| `release` | cancels an unconfirmed hold |
+| `lookup` | a customer's bookings by email |
+| `enrol` | music academy enrolment |
+| `config` | the YouTube video ids used by the site |
+| `adminList`, `adminUpdate`, `adminSaveConfig` | console operations, need the passcode |
 
-**Bookings** — the admin console lists every booking with the customer's name, phone, email, room, date, hours, amount, status and PIN, and lets you confirm, mark done or cancel. It also holds the YouTube panel and the passcode change.
+Payment is optional and defaults to pay at the studio; the confirmation shows the amount due.
 
-Admin console: https://superagent-e61bf5c4.base44.app/functions/studioAdmin?page=admin
+If `/api` is unreachable the page falls back to the hosted Base44 function, so an older deployment keeps working.
 
-## Backend
+## Admin console
 
-`backend/studioAdmin.ts` is the source of the deployed function of the same name. It is kept here for version history; deploying it is done on Base44, not from this repo.
+`/admin` on whatever domain serves the app — bookings with name, phone, email, room, date, hours, amount, status and PIN, with Confirm / Mark done / Cancel, the YouTube panel for the hero and the four studio films, and the passcode change. It is protected by `ADMIN_PASSCODE` and excluded from search engines.
 
 ## Deploying
 
-Every push to `main` publishes the site through GitHub Actions (`.github/workflows/deploy.yml`). The workflow runs `wrangler pages deploy public` into the existing `standard-studios` Pages project, so the custom domain stays attached.
+See `docs/hostinger.md`. Push to `main` and pull on the server, or upload and restart the Node app.
 
-It needs two repository secrets, both already set:
-
-- `CLOUDFLARE_API_TOKEN` — a token with Cloudflare Pages edit rights
-- `CLOUDFLARE_ACCOUNT_ID`
-
-To deploy by hand instead:
-
-```
-npx wrangler pages deploy public --project-name=standard-studios --branch=main
-```
-
-## Domain
-
-`standardstudios.in` is attached to the Cloudflare Pages project. It needs one DNS record at the registrar:
-
-```
-CNAME  standardstudios.in  ->  standard-studios.pages.dev
-```
+The old Cloudflare Pages workflow still exists at `.github/workflows/deploy.yml`. Delete it in GitHub if you no longer want pushes publishing there.

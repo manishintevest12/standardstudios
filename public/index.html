@@ -159,7 +159,7 @@
 <div><h4>Studios</h4><a href="#podcast">Podcast Studio</a><a href="#news">News &amp; Live Room</a><a href="#ads">Ad Cyclorama Stage</a><a href="#ads">Voiceover Booth</a><a href="#podcast">Gear Inventory</a></div>
 <div><h4>Academy</h4><a href="#academy">Guitar &amp; Strings</a><a href="#academy">Keys &amp; Synths</a><a href="#academy">Vocals &amp; Theory</a><a href="#academy">DAW Production</a><a href="#" onclick="openEnroll('Guitar','Trial class');return false">Book Trial Class</a></div>
 <div><h4>Booking</h4><a href="#" onclick="openBook();return false">Hourly Rate Card</a><a href="#">Creator Memberships</a><a href="#">Corporate Retainers</a><a href="#">Studio Guidelines</a><a href="#">Booking FAQs</a></div>
-<div><h4>Company</h4><a href="#reel">Client Showreel</a><a href="#ads">Acoustic Specs</a><a href="#academy">Faculty &amp; Crew</a><a href="https://superagent-e61bf5c4.base44.app/functions/studioAdmin?page=admin" target="_blank" rel="noopener">Admin console</a><a href="#">Careers</a><a href="#">Studio Location Map</a></div>
+<div><h4>Company</h4><a href="#reel">Client Showreel</a><a href="#ads">Acoustic Specs</a><a href="#academy">Faculty &amp; Crew</a><a href="/admin" target="_blank" rel="noopener">Admin console</a><a href="#">Careers</a><a href="#">Studio Location Map</a></div>
 <div><h4>Legal &amp; Alerts</h4><div class="nl"><input id="nlmail" type="email" placeholder="Email"><button class="btn pri" style="padding:12px 16px" onclick="nl()">Join</button></div><a href="#">Cancellation Policy</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Social Channels</a></div>
 </div>
 <div class="legal"><span>© 2026 Standard Studios · standardstudios.in</span><span class="mono">standardstudios.in · hello@standardstudios.in · Prices in INR, GST 18% extra</span></div>
@@ -188,10 +188,12 @@ const clash=(zone,list,s,d,ign)=>{const bf=BUF[zone]/60;return list.some(b=>b.id
 // seed realistic busy slots so availability is visibly live
 (()=>{const t=new Date();for(let i=0;i<5;i++){const d=new Date(t);d.setDate(t.getDate()+i);const ds=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 [['podcast',10,2],['podcast',15,1],['news',11,3],['ads',9,4],['music',17,1]].forEach(([z,s,du],k)=>{if((i+k)%2===0||i===0)DB.bookings.push({id:uid(),zone:z,date:ds,startHour:s,durationHours:du,status:'CONFIRMED',email:'seed@standardstudios.demo',accessPin:String(1000+Math.floor(Math.random()*9000)),pkg:'Booked',totalInr:0})})}})();
-const API_URL='https://superagent-e61bf5c4.base44.app/functions/studioAdmin';
+const API_LOCAL='/api';
+const API_FALLBACK='https://superagent-e61bf5c4.base44.app/functions/studioAdmin';
 const availCache={};
-const post=async(body,ms)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||2600);
-try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});return await r.json()}finally{clearTimeout(t)}};
+const call=async(url,body,ms)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||2600);
+try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});if(!r.ok&&r.status>=500)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}};
+const post=async(body,ms)=>{try{return await call(API_LOCAL,body,ms)}catch(e){return await call(API_FALLBACK,body,ms)}};
 var apiLocal=async(action,d)=>{await new Promise(r=>setTimeout(r,180));
 if(action==='availability'){return{busy:live(d.zone,d.date).map(b=>[b.startHour,b.startHour+b.durationHours])}}
 if(action==='hold'){const l=live(d.zone,d.date);if(clash(d.zone,l,d.startHour,d.durationHours))return{error:'Sorry, that slot was just taken. Pick another time.',conflict:true};
