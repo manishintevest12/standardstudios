@@ -21,7 +21,8 @@ const crypto = require('node:crypto');
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const STATIC_ROOT = __dirname;                 // index.html and brand/ live next to server.js
+const ALLOW_EXACT = new Set(['index.html', 'robots.txt', 'favicon.ico']);
 const BOOKINGS = path.join(DATA_DIR, 'bookings.json');
 const SETTINGS = path.join(DATA_DIR, 'settings.json');
 
@@ -421,9 +422,13 @@ const MIME = {
 };
 
 async function serveStatic(res, relPath) {
-  const clean = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
-  const file = path.join(PUBLIC_DIR, clean);
-  if (!file.startsWith(PUBLIC_DIR)) return send(res, 403, { ok: false, error: 'Forbidden' });
+  const rel = String(relPath || '').replace(/^\/+/, '');
+  const target = rel === '' ? 'index.html' : rel;
+  // allowlist only: the site file, a couple of root files and brand assets.
+  const allowed = ALLOW_EXACT.has(target) || /^brand\/[A-Za-z0-9._-]+$/.test(target);
+  if (!allowed) return notFound(res);
+  const file = path.join(STATIC_ROOT, target);
+  if (!file.startsWith(STATIC_ROOT)) return notFound(res);
   try {
     const data = await fsp.readFile(file);
     const ext = path.extname(file).toLowerCase();
@@ -433,9 +438,13 @@ async function serveStatic(res, relPath) {
     });
     res.end(data);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:40px">Not found. <a href="/">Back to Standard Studios</a></p>');
+    return notFound(res);
   }
+}
+
+function notFound(res) {
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end('<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;padding:40px">Not found. <a href="/">Back to Standard Studios</a></p>');
 }
 
 const server = http.createServer(async (req, res) => {

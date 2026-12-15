@@ -9,9 +9,9 @@ A single-page site with a Node.js backend: slot booking, a booking database and 
 ```
 server.js          the Node app: serves the site, /api booking endpoints, /admin console (no dependencies)
 package.json       start script, no dependencies
-public/            the site, deployed as-is
-  index.html       the whole site: styles, markup and app logic inline
-  brand/           logo SVGs and PNGs (plectrum mark, lockup, favicons)
+index.html         the whole site (styles, markup, app logic inline), deployed as-is
+
+brand/             logo SVGs and PNGs (plectrum mark, lockup, favicons)
 data/              bookings.json and settings.json live here at runtime (not in git)
 docs/hostinger.md  how to deploy on Hostinger
 ```

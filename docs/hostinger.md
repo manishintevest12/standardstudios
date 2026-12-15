@@ -11,7 +11,7 @@ Any of these works; Git is the one that makes future updates a single push.
 
 **File Manager** — upload `standard-studios-node.zip` into `~/standardstudios` and extract it.
 
-Files that must be in the app folder: `server.js`, `package.json`, `public/`.
+Files that must be in the app folder: `server.js`, `package.json`, `index.html` + `brand/` at the root.
 
 ## 2. Create the Node.js app
 
@@ -52,4 +52,4 @@ ADMIN_PASSCODE=secret npm start
 
 ## Deploying by hand
 
-Replace `public/`, `server.js` and `package.json` on the server, then press *Restart* in the Node.js panel. `data/` is never overwritten by a deploy, so bookings survive.
+Replace `index.html` + `brand/` at the root, `server.js` and `package.json` on the server, then press *Restart* in the Node.js panel. `data/` is never overwritten by a deploy, so bookings survive.
