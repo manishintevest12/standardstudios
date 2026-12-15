@@ -38,14 +38,14 @@ Admin console: https://superagent-e61bf5c4.base44.app/functions/studioAdmin?page
 
 ## Deploying
 
-Automatic deploy on push needs one file that this account cannot commit (GitHub blocks workflow files from OAuth tokens without the `workflow` scope). The ready-made workflow is saved at `docs/deploy-workflow.yml` — copy it to `.github/workflows/deploy.yml` using GitHub's web editor ("Add file → Create new file", type that path, paste, commit). After that, every push to `main` publishes the site.
+Every push to `main` publishes the site through GitHub Actions (`.github/workflows/deploy.yml`). The workflow runs `wrangler pages deploy public` into the existing `standard-studios` Pages project, so the custom domain stays attached.
 
-The workflow needs two repository secrets:
+It needs two repository secrets, both already set:
 
 - `CLOUDFLARE_API_TOKEN` — a token with Cloudflare Pages edit rights
 - `CLOUDFLARE_ACCOUNT_ID`
 
-Both are already set. To deploy by hand instead:
+To deploy by hand instead:
 
 ```
 npx wrangler pages deploy public --project-name=standard-studios --branch=main
