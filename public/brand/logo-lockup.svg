@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 64" role="img" aria-label="Standard Studios">
+  <defs>
+    <linearGradient id="g2" x1="14" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FF9FF"/><stop offset=".5" stop-color="#00D8FF"/><stop offset="1" stop-color="#0094B4"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#0A0B0E" stroke="#00D8FF" stroke-opacity=".4" stroke-width="1.5"/>
+  <path d="M32 8.5c9.5 6.5 20 17.5 16.8 29.5C46 49 39.5 56 32 56s-14-7-16.8-18C12 26 22.5 15 32 8.5Z" fill="url(#g2)"/>
+  <path d="M39.6 24.2c0-4-3.4-5.9-7.6-5.9-4.6 0-7.4 2.4-7.4 6 0 4.2 3.9 5.3 7.4 6.2 3.4.9 6.2 1.9 6.2 5.4 0 3.6-3.1 5.1-7.2 5.1-4 0-6.9-1.6-7.2-4.9"
+        fill="none" stroke="#0A0B0E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="80" y="31" fill="#F2F4F8" font-family="Space Grotesk,Inter,system-ui,sans-serif" font-size="23" font-weight="700" letter-spacing="-.6">STANDARD</text>
+  <text x="80" y="52" fill="#00D8FF" font-family="JetBrains Mono,ui-monospace,monospace" font-size="12" font-weight="600" letter-spacing="5.4">STUDIOS</text>
+</svg>
