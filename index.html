@@ -60,7 +60,20 @@
   .hero h1{font-size:clamp(28px,10vw,40px)}
   .pill{font-size:10px}
 }
-.hero{padding:56px 0 0!important;min-height:auto!important;display:block!important}.hero:after{display:none!important}.hero .ytveil,.hero #wave,.hero #ytfall,.hero #herovid{display:none!important}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}.hcopy{min-width:0}.hcopy h1{font-size:clamp(32px,4.2vw,58px)}.hmedia{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05070a;box-shadow:0 40px 90px rgba(0,0,0,.55);z-index:2}.hmedia iframe.yt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;transform:none!important;filter:none!important;border:0;z-index:0}.hcap{position:absolute;left:14px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:8px;background:rgba(6,8,12,.66);border:1px solid rgba(255,255,255,.12);pointer-events:none}.hcap b{font:600 12.5px var(--disp)}.hcap span{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hmedia{order:2}.hcopy{order:1}.hero{padding:40px 0 0!important}}</style></head><body>
+.hero{padding:56px 0 0!important;min-height:auto!important;display:block!important}.hero:after{display:none!important}.hero .ytveil,.hero #wave,.hero #ytfall,.hero #herovid{display:none!important}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:center}.hcopy{min-width:0}.hcopy h1{font-size:clamp(32px,4.2vw,58px)}.hmedia{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05070a;box-shadow:0 40px 90px rgba(0,0,0,.55);z-index:2}.hmedia iframe.yt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;transform:none!important;filter:none!important;border:0;z-index:0}.hcap{position:absolute;left:14px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:8px;background:rgba(6,8,12,.66);border:1px solid rgba(255,255,255,.12);pointer-events:none}.hcap b{font:600 12.5px var(--disp)}.hcap span{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hmedia{order:2}.hcopy{order:1}.hero{padding:40px 0 0!important}}
+/* video modal: safe on phones, landscape and notch devices */
+#vmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));background:rgba(4,5,8,.94);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.25s;overflow:auto}
+#vmodal.on{opacity:1;pointer-events:auto}
+#vmodal .vbox{width:min(1080px,100%);max-width:100%;position:relative}
+#vmodal .vbox iframe{width:100%;height:auto;aspect-ratio:16/9;max-height:min(72dvh,calc(100dvh - 150px));border:0;border-radius:10px;background:#000;display:block}
+body.noscroll{overflow:hidden}
+@media(max-width:820px){
+ #vmodal{padding:60px 12px 24px}
+ #vmodal .vbox{width:100%;max-width:100%}
+ #vmodal .vclose{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:3;background:rgba(10,11,14,.92)}
+ #vmodal .vmeta{font-size:10px;letter-spacing:.1em;line-height:1.5;margin-top:10px}
+}
+</style></head><body>
 <nav><div class="wrap nav">
 <a href="#top" class="logo" aria-label="Standard Studios home"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mkn" x1="14" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FF9FF"/><stop offset=".5" stop-color="#00D8FF"/><stop offset="1" stop-color="#0094B4"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="#0A0B0E" stroke="#00D8FF" stroke-opacity=".4" stroke-width="1.5"/><path d="M32 8.5c9.5 6.5 20 17.5 16.8 29.5C46 49 39.5 56 32 56s-14-7-16.8-18C12 26 22.5 15 32 8.5Z" fill="url(#mkn)"/><path d="M39.6 24.2c0-4-3.4-5.9-7.6-5.9-4.6 0-7.4 2.4-7.4 6 0 4.2 3.9 5.3 7.4 6.2 3.4.9 6.2 1.9 6.2 5.4 0 3.6-3.1 5.1-7.2 5.1-4 0-6.9-1.6-7.2-4.9" fill="none" stroke="#0A0B0E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm"><b>STANDARD</b><em>STUDIOS</em></span></a>
 <div class="links" id="links">
@@ -234,8 +247,8 @@ const VID={
 function setStage(id){const f=document.getElementById('pframe');if(f&&id)f.src=ysrc(id,true)}
 function playVid(id,title){const m=document.getElementById('vmodal');if(!m)return;
   document.getElementById('vwrap').innerHTML=`<iframe src="${ysrc(id,true)}" title="${title||'Standard Studios film'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  document.getElementById('vmeta').textContent=title||'';m.classList.add('on');m.setAttribute('aria-hidden','false')}
-function closeVid(){const m=document.getElementById('vmodal');if(!m)return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.getElementById('vwrap').innerHTML=''}
+  document.getElementById('vmeta').textContent=title||'';m.classList.add('on');m.setAttribute('aria-hidden','false');document.body.classList.add('noscroll')}
+function closeVid(){const m=document.getElementById('vmodal');if(!m)return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.body.classList.remove('noscroll');document.getElementById('vwrap').innerHTML=''}
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
